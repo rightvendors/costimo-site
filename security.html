@@ -3,20 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-04ZGVDFNZ6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-04ZGVDFNZ6');
-</script>
-<title>Security Statement — COSTiMO</title>
+<title>COSTiMO Security Statement | Construction Cost Platform</title>
+<meta name="description" content="Review COSTiMO security practices for cloud infrastructure, access control, project data protection, incident handling, and responsible platform use.">
+<link rel="canonical" href="https://costimo.ai/security">
 <link rel="icon" type="image/svg+xml" href="movu8uza-costimo-favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="movu8uze-costimo-wordmark-light.svg" as="image" type="image/svg+xml">
 <style>
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-display:swap;
+  font-weight:100 900;
+  src:url('/assets/fonts/inter-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Inter';
+  font-style:italic;
+  font-display:swap;
+  font-weight:100 900;
+  src:url('/assets/fonts/inter-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#0B1F3B;--navy-2:#142a4d;--navy-deep:#070f1e;
@@ -26,11 +35,14 @@
   --font:'Inter',system-ui,-apple-system,sans-serif;
 }
 html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);font-optical-sizing:auto;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--divider)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:1440px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+.nav-logo{display:inline-flex;align-items:center;gap:10px}
 .nav-logo img{display:block}
+.nav-logo-mark{width:68px;height:auto}
+.nav-logo-wordmark{width:134px;height:auto}
 .nav-back{font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);transition:color .2s,border-color .2s}
 .nav-back:hover{color:var(--ink);border-color:var(--navy)}
 .nav-back svg{width:14px;height:14px}
@@ -46,7 +58,7 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .legal-intro{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:48px;padding-bottom:32px;border-bottom:2px solid var(--divider)}
 .legal-section{margin-bottom:44px}
 .legal-section h2{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--divider);display:flex;align-items:center;gap:12px}
-.legal-section h2 .sec-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--gold-bg);border:1px solid rgba(198,167,94,.3);border-radius:7px;font-size:12px;font-weight:800;color:var(--gold);flex-shrink:0}
+.legal-section h2 .sec-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--gold-bg);border:1px solid rgba(198,167,94,.3);border-radius:7px;font-size:12px;font-weight:800;color:#5F4A16;flex-shrink:0}
 .legal-section p{font-size:14.5px;color:var(--muted);line-height:1.75;margin-bottom:12px}
 .legal-section ul{padding-left:0;list-style:none;margin-bottom:12px}
 .legal-section ul li{font-size:14.5px;color:var(--muted);line-height:1.7;padding:5px 0 5px 22px;position:relative}
@@ -55,7 +67,7 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .sec-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
 .sec-card-icon{width:36px;height:36px;background:var(--gold-bg);border:1px solid rgba(198,167,94,.25);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .sec-card-icon svg{width:16px;height:16px;color:#C6A75E;stroke:#C6A75E}
-.sec-card h4{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.sec-card h3{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .sec-card p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:0}
 .notice{background:rgba(198,167,94,.08);border:1px solid rgba(198,167,94,.3);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:16px}
 .notice p{margin-bottom:0;font-size:14px;color:var(--ink)}
@@ -64,7 +76,7 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .legal-contact p{font-size:14px;color:var(--muted);margin-bottom:6px}
 .legal-contact a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .toc{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:40px}
-.toc h4{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.toc h2{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;border:0;padding:0;display:block}
 .toc ol{counter-reset:toc;list-style:none;padding:0;columns:2;column-gap:32px}
 .toc ol li{counter-increment:toc;padding:3px 0;font-size:13px}
 .toc ol li::before{content:counter(toc)'. ';font-weight:700;color:var(--gold)}
@@ -82,7 +94,8 @@ footer{background:var(--navy-deep);padding:36px 0;text-align:center}
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-logo">
-      <img src="mp2jwz89-costimo-icon-annotated-light.webp" alt="COSTiMO" style="height:68px;width:auto">
+      <img class="nav-logo-mark" src="mp2jwz89-costimo-icon-annotated-light.webp" alt="" width="68" height="68" aria-hidden="true">
+      <img class="nav-logo-wordmark" src="movu8uze-costimo-wordmark-light.svg" alt="COSTiMO" width="134" height="30">
     </a>
     <a href="/" class="nav-back">
       <svg viewBox="0 0 14 14" fill="none"><path d="M9 1L3 7l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -90,6 +103,8 @@ footer{background:var(--navy-deep);padding:36px 0;text-align:center}
     </a>
   </div>
 </nav>
+
+<main>
 
 <div class="legal-hero">
   <div class="wrap">
@@ -109,7 +124,7 @@ footer{background:var(--navy-deep);padding:36px 0;text-align:center}
     <p class="legal-intro">Costimo.ai is designed as a professional construction cost-management platform. We recognise that users may store and process confidential project, estimate, budget, vendor, and commercial information through the platform. This Security Statement summarises the general security approach followed by Costimo.ai.</p>
 
     <div class="toc">
-      <h4>Contents</h4>
+      <h2>Security statement contents</h2>
       <ol>
         <li><a href="#s1">Security Commitment</a></li>
         <li><a href="#s2">Cloud Infrastructure</a></li>
@@ -150,32 +165,32 @@ footer{background:var(--navy-deep);padding:36px 0;text-align:center}
       <div class="security-grid">
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="8" rx="2"/><path d="M5 7V5a3 3 0 016 0v2"/></svg></div>
-          <h4>Authentication &amp; Access Controls</h4>
+          <h3>Authentication &amp; Access Controls</h3>
           <p>Controlled user authentication and role-based permission management.</p>
         </div>
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l2.5 5h5l-4 3 1.5 5L8 12l-5 3 1.5-5-4-3h5z"/></svg></div>
-          <h4>Secure Cloud Hosting</h4>
+          <h3>Secure Cloud Hosting</h3>
           <p>Industry-standard cloud infrastructure with built-in security controls.</p>
         </div>
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1L2 4v4c0 3.3 2.5 6.4 6 7 3.5-.6 6-3.7 6-7V4L8 1z"/></svg></div>
-          <h4>Encrypted Transmission</h4>
+          <h3>Encrypted Transmission</h3>
           <p>Encrypted data in transit where supported by the platform and infrastructure.</p>
         </div>
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
-          <h4>Logging &amp; Monitoring</h4>
+          <h3>Logging &amp; Monitoring</h3>
           <p>Application-level access logging and security monitoring.</p>
         </div>
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c0 2.2-1.8 4-4 4H4a3 3 0 010-6h.5A4.5 4.5 0 0113 6.5c.6.4 1 1.1 1 1.8V10z"/></svg></div>
-          <h4>Backup &amp; Recovery</h4>
+          <h3>Backup &amp; Recovery</h3>
           <p>Backup and recovery arrangements to protect against data loss.</p>
         </div>
         <div class="sec-card">
           <div class="sec-card-icon"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M8 2l6 6-6 6"/></svg></div>
-          <h4>Regular Maintenance</h4>
+          <h3>Regular Maintenance</h3>
           <p>Regular maintenance, dependency updates, and security patching.</p>
         </div>
       </div>
@@ -218,21 +233,55 @@ footer{background:var(--navy-deep);padding:36px 0;text-align:center}
 
     <div class="legal-contact">
       <h3>Report a security concern</h3>
-      <p>Email: <a href="mailto:admin@costimo.ai">admin@costimo.ai</a></p>
-      <p>Website: <a href="https://costimo.ai">costimo.ai</a></p>
-      <p style="margin-top:10px;font-size:13px;color:var(--subtle)">Please include as much detail as possible. We aim to respond within two business days.</p>
+      <p>Email: <a data-email-user="admin" data-email-domain="costimo.ai">admin at costimo.ai</a></p>
+      <p>Website: <a href="/">costimo.ai</a></p>
+      <p style="margin-top:10px;font-size:13px;color:#475569">Please include as much detail as possible. We aim to respond within two business days.</p>
     </div>
 
   </div>
 </div>
 
+</main>
+
+<script defer src="/assets/logrocket.js"></script>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-email-user][data-email-domain]').forEach(function(link){
+    var address = link.dataset.emailUser + '@' + link.dataset.emailDomain;
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+  });
+})();
+
+(function(){
+  var loaded = false;
+  function loadAnalytics(){
+    if(loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-04ZGVDFNZ6');
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-04ZGVDFNZ6';
+    document.head.appendChild(script);
+  }
+  ['pointerdown','keydown','scroll'].forEach(function(eventName){
+    window.addEventListener(eventName, loadAnalytics, { once:true, passive:true });
+  });
+  window.addEventListener('load', function(){ setTimeout(loadAnalytics, 9000); }, { once:true });
+})();
+</script>
+
 <footer>
   <div class="wrap" style="max-width:1440px;padding:0 clamp(24px,5vw,80px)">
     <div class="footer-bottom-legal">
-      <span style="color:rgba(255,255,255,.25)">© 2026 COSTiMO.ai. All rights reserved.</span>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
-      <a href="/security.html">Security</a>
+      <span style="color:rgba(255,255,255,.72)">© 2026 COSTiMO.ai. All rights reserved.</span>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/security">Security</a>
     </div>
   </div>
 </footer>

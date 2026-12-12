@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build": "esbuild src/logrocket-init.js --bundle --minify --outfile=assets/logrocket.js"
+  },
+  "dependencies": {
+    "logrocket": "^12.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

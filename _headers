@@ -1,0 +1,40 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://cdn.logr-in.com https://cdn.lr-ingest.io https://cdn.logrocket.io; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.logr-in.com https://*.lr-ingest.io https://*.lr-ingest.com https://*.lr-in.com https://*.lr-in-prod.com https://*.lr-intake.com https://*.lrkt-in.com https://*.lgrckt-in.com https://*.logr-ingest.com https://*.intake-lr.com https://*.ingest-lr.com https://*.logrocket.io https://*.logrocket.com; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Content-Type: font/woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.mp4
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://cdn.logr-in.com https://cdn.lr-ingest.io https://cdn.logrocket.io; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.logr-in.com https://*.lr-ingest.io https://*.lr-ingest.com https://*.lr-in.com https://*.lr-in-prod.com https://*.lr-intake.com https://*.lrkt-in.com https://*.lgrckt-in.com https://*.logr-ingest.com https://*.intake-lr.com https://*.ingest-lr.com https://*.logrocket.io https://*.logrocket.com; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests
+  Cache-Control: public, max-age=31536000, immutable

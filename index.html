@@ -4,25 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-04ZGVDFNZ6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-04ZGVDFNZ6');
-</script>
 <title>COSTiMO — Construction Cost Platform & Project Consultancy</title>
-<meta name="description" content="COSTiMO helps construction teams prepare resource-based estimates, convert awarded estimates into approved budgets, and monitor project costs in real time.">
+<meta name="description" content="COSTiMO helps construction teams build resource-based estimates, convert approved budgets, and monitor project costs with control.">
+<link rel="canonical" href="https://costimo.ai/">
 <meta property="og:title" content="COSTiMO — Construction Cost Platform & Project Consultancy">
 <meta property="og:description" content="Structured estimation, budgeting, and cost monitoring for construction projects. Platform + specialist consultancy for India and GCC.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://costimo.ai">
 <link rel="icon" type="image/svg+xml" href="movu8uza-costimo-favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="movu8uze-costimo-wordmark-light.svg" as="image" type="image/svg+xml">
 <style>
+@font-face{
+  font-family:'Inter';
+  font-style:normal;
+  font-display:swap;
+  font-weight:100 900;
+  src:url('/assets/fonts/inter-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Inter';
+  font-style:italic;
+  font-display:swap;
+  font-weight:100 900;
+  src:url('/assets/fonts/inter-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#0B1F3B;--navy-2:#142a4d;--navy-deep:#070f1e;--steel:#1F4E79;
@@ -40,7 +48,7 @@
   --shadow-pop:var(--shadow-xl);
 }
 html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{font-family:var(--font);font-optical-sizing:auto;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 img{max-width:100%;height:auto}
 a{text-decoration:none;color:inherit}
 
@@ -54,7 +62,10 @@ a{text-decoration:none;color:inherit}
 /* NAV */
 nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--divider)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:1440px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+.nav-logo{display:inline-flex;align-items:center;gap:10px}
 .nav-logo img{display:block}
+.nav-logo-mark{width:68px;height:auto}
+.nav-logo-wordmark{width:134px;height:auto}
 .nav-links{display:flex;align-items:center;gap:6px}
 .nav-links a{font-size:14px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:var(--radius-button);transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:var(--bg)}
@@ -158,7 +169,7 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .poscard:hover{box-shadow:var(--shadow-card);transform:translateY(-2px)}
 .poscard-icon{width:44px;height:44px;border-radius:var(--radius-chip);background:var(--gold-bg);border:1px solid rgba(198,167,94,.25);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .poscard-icon i{width:20px;height:20px;color:var(--gold-text)}
-.poscard h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.poscard h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .poscard p{font-size:14px;color:var(--muted);line-height:1.6}
 
 /* PLATFORM FEATURES */
@@ -267,7 +278,7 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .ww-colbar,.ww-row{display:grid;grid-template-columns:1fr 52px 1fr}
 .ww-colbar{border-bottom:1px solid #C5C6CE}
 .ww-col-left,.ww-col-mid,.ww-col-right{padding:12px 28px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center}
-.ww-col-left,.ww-col-mid{background:#EBECF0;color:var(--muted)}
+.ww-col-left,.ww-col-mid{background:#EBECF0;color:#334155}
 .ww-col-mid{border-left:1px solid #C5C6CE;border-right:1px solid #C5C6CE;padding:0}
 .ww-col-right{background:var(--navy);color:#fff;gap:8px}
 .ww-col-right::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
@@ -275,10 +286,10 @@ nav{position:sticky;top:0;z-index:100;height:84px;background:rgba(255,255,255,.9
 .ww-row:last-child{border-bottom:none}
 .ww-left{background:var(--bg);background-image:radial-gradient(circle,#C5C6CE .8px,transparent .8px);background-size:16px 16px;padding:28px;display:flex;flex-direction:column;gap:9px}
 .ww-mid{background:#fff;display:flex;align-items:center;justify-content:center;border-left:1px solid #C5C6CE;border-right:1px solid #C5C6CE}
-.ww-arrow{width:26px;height:26px;border-radius:50%;border:1.5px solid #C5C6CE;display:flex;align-items:center;justify-content:center;color:var(--muted);background:#fff}
+.ww-arrow{width:26px;height:26px;border-radius:50%;border:1.5px solid #C5C6CE;display:flex;align-items:center;justify-content:center;color:#334155;background:#fff}
 .ww-right{background:#fff;padding:28px;display:flex;flex-direction:column;gap:9px;border-left:3px solid var(--gold);transition:background .15s ease}
 .ww-row:hover .ww-right{background:var(--gold-bg)}
-.ww-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ww-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#334155}
 .ww-text{font-size:14px;line-height:1.68}
 .ww-left .ww-text{color:var(--muted)}
 .ww-right .ww-text{color:var(--text);font-weight:500}
@@ -290,7 +301,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 .footer-pills{display:flex;gap:8px;flex-wrap:wrap}
 .footer-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-pill);padding:6px 14px;font-size:12px;color:rgba(255,255,255,.5);font-weight:600}
 .footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.footer-col h5{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:16px}
+.footer-col h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:16px}
 .footer-col a{display:flex;align-items:center;min-height:28px;padding:2px 0;font-size:14px;color:rgba(255,255,255,.62);margin-bottom:8px;transition:color .2s}
 .footer-col a:hover{color:rgba(255,255,255,.9)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;display:flex;align-items:center;justify-content:space-between}
@@ -316,8 +327,8 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 .pt-panel-inner{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
 .pt-left{padding:52px 48px;display:flex;flex-direction:column;justify-content:center}
 .pt-left .eyebrow{margin-bottom:14px}
-.pt-left h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
-.pt-left h2 em{font-style:normal;color:var(--gold-text)}
+.pt-left h3{font-size:clamp(28px,3.2vw,40px);font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
+.pt-left h3 em{font-style:normal;color:var(--gold-text)}
 .pt-left .pt-body{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:26px}
 .pt-items{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
 .pt-item{display:flex;gap:13px;align-items:flex-start}
@@ -328,7 +339,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 .pt-link{font-size:14px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:7px;margin-top:4px;transition:gap .2s}
 .pt-link:hover{gap:11px}
 .pt-right{background:linear-gradient(150deg,#0d2040 0%,#152e54 100%);position:relative;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
-.pt-video{width:100%;height:auto;display:block;object-fit:contain}
+.pt-video{width:100%;aspect-ratio:16/9;height:auto;display:block;object-fit:contain;background:linear-gradient(135deg,#0b1f3b,#142a4d)}
 .pt-right-dark{background:var(--navy)!important;align-items:center;justify-content:center;padding:56px 40px}
 .gs-form-card{background:#fff;border-radius:var(--radius-card);padding:28px;width:100%;max-width:380px;box-shadow:var(--shadow-lg)}
 .gs-form-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--divider)}
@@ -453,6 +464,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 .sr.sr-d3{transition-delay:.24s}
 .sr.sr-d4{transition-delay:.32s}
 .sr.sr-in{opacity:1;transform:none}
+.pos-strip,.section,.cs-section,.ww-section,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* RESPONSIVE */
 @media(max-width:1080px){
@@ -529,7 +541,8 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-logo">
-      <img src="mp2jwz89-costimo-icon-annotated-light.webp" alt="COSTiMO" style="height:68px;width:auto">
+      <img class="nav-logo-mark" src="mp2jwz89-costimo-icon-annotated-light.webp" alt="" width="68" height="68" aria-hidden="true">
+      <img class="nav-logo-wordmark" src="movu8uze-costimo-wordmark-light.svg" alt="COSTiMO" width="134" height="30">
     </a>
     <div class="nav-links">
       <a href="#">Home</a>
@@ -540,6 +553,8 @@ footer{background:var(--navy-deep);padding:72px 0 0}
   </div>
 </nav>
 
+<main id="main">
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-dots"></div>
@@ -547,11 +562,11 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     <div class="hero-inner">
       <!-- Left: text column -->
       <div class="hero-left">
-        <div class="stacked">
-          <span class="word word-1">Estimate.</span>
-          <span class="word word-2">Budget.</span>
-          <span class="word word-3">Control.</span>
-        </div>
+        <h1 class="stacked">
+          <span class="word word-1" id="h1-est">Estimate.</span>
+          <span class="word word-2" id="h1-bud">Budget.</span>
+          <span class="word word-3" id="h1-ctrl">Control.</span>
+        </h1>
         <p class="tagline">Build estimates faster. Control budgets better. Protect project margins.</p>
         <div class="cta-row">
           <button class="btn-cta" data-modal="Platform demo">Request Demo</button>
@@ -621,28 +636,28 @@ footer{background:var(--navy-deep);padding:72px 0 0}
   <div class="wrap">
     <div class="pos-head">
       <p class="eyebrow">Built for commercial outcomes</p>
-      <h2>For teams whose estimates must stand up to review — and whose margins must be protected.</h2>
+      <h2>Defensible estimates. Protected margins.</h2>
       <p>When every estimate, budget, and variance affects project margin, teams need more than spreadsheets and instinct.</p>
     </div>
     <div class="poscards">
       <div class="poscard">
         <div class="poscard-icon"><i data-lucide="layers"></i></div>
-        <h4>Estimates you can defend, line by line</h4>
+        <h3>Estimates you can defend, line by line</h3>
         <p>Every cost linked to a clear cost element and productivity assumption, so teams can review the estimate from every key cost dimension.</p>
       </div>
       <div class="poscard">
         <div class="poscard-icon"><i data-lucide="database"></i></div>
-        <h4>Your rates, your rules, your approvals</h4>
+        <h3>Your rates, your rules, your approvals</h3>
         <p>No market-rate suggestions. Just your approved library, applied consistently.</p>
       </div>
       <div class="poscard">
         <div class="poscard-icon"><i data-lucide="trending-up"></i></div>
-        <h4>Budgets that stay connected to the estimate</h4>
+        <h3>Budgets that stay connected to the estimate</h3>
         <p>Convert approved estimates into controlled budgets with baselines and revision discipline, reducing the gap between estimation and execution.</p>
       </div>
       <div class="poscard">
         <div class="poscard-icon"><i data-lucide="shield-check"></i></div>
-        <h4>Know the real cost of the work performed</h4>
+        <h3>Know the real cost of the work performed</h3>
         <p>Allocate commitments and actual costs to WBS items, compare them with allowable budgets, and see actual unit costs against executed quantities.</p>
       </div>
     </div>
@@ -671,7 +686,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       <div class="pt-panel-inner">
         <div class="pt-left">
           <p class="eyebrow">Estimate</p>
-          <h2>Build estimates faster. <em>Defend every number.</em></h2>
+          <h3>Build estimates faster. <em>Defend every number.</em></h3>
           <p class="pt-body">Build resource-based estimates from assemblies, quantities, approved rates, and productivity assumptions, ready for review, refinement, and submission.</p>
           <div class="pt-items">
             <div class="pt-item"><div class="pt-item-icon"><i data-lucide="layout-grid"></i></div><div><h4>Reuse proven assemblies</h4><p>Bring tested resource build-ups into new estimates without rebuilding from scratch.</p></div></div>
@@ -681,9 +696,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
           <a href="#contact" class="pt-link">Explore estimation <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="pt-right">
-          <video class="pt-video" id="vid-estimate" autoplay muted loop playsinline controls>
-            <source src="platform-demo.mp4" type="video/mp4">
-          </video>
+          <video class="pt-video" id="vid-estimate" muted loop playsinline controls preload="none" data-src="platform-demo.mp4" aria-label="COSTiMO estimate workflow demo"></video>
         </div>
       </div>
     </div>
@@ -693,7 +706,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       <div class="pt-panel-inner">
         <div class="pt-left">
           <p class="eyebrow">Budget</p>
-          <h2>The approved budget becomes the <em>control baseline</em>.</h2>
+          <h3>The approved budget becomes the <em>control baseline</em>.</h3>
           <p class="pt-body">Promote the final estimate into a locked execution budget. Commitments, actual costs, forecasts, and variances are then measured against the same approved baseline.</p>
           <div class="pt-items">
             <div class="pt-item"><div class="pt-item-icon"><i data-lucide="lock"></i></div><div><h4>No silent drift</h4><p>Keep the approved budget locked, with changes allowed only through controlled revision and approval.</p></div></div>
@@ -703,9 +716,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
           <a href="#contact" class="pt-link">Explore budgeting <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="pt-right">
-          <video class="pt-video" id="vid-budget" autoplay muted loop playsinline controls>
-            <source src="platform-demo.mp4" type="video/mp4">
-          </video>
+          <video class="pt-video" id="vid-budget" muted loop playsinline controls preload="none" data-src="platform-demo.mp4" aria-label="COSTiMO budget workflow demo"></video>
         </div>
       </div>
     </div>
@@ -715,7 +726,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       <div class="pt-panel-inner">
         <div class="pt-left">
           <p class="eyebrow">Cost Control</p>
-          <h2>Know the real cost of the <em>work performed</em>.</h2>
+          <h3>Know the real cost of the <em>work performed</em>.</h3>
           <p class="pt-body">Allocate commitments and actual costs to WBS items, activities, cost elements, and executed quantities, so teams can compare allowable budget with actual unit cost.</p>
           <div class="pt-items">
             <div class="pt-item"><div class="pt-item-icon"><i data-lucide="clipboard-list"></i></div><div><h4>Commitments captured at source</h4><p>Track purchase orders, subcontract commitments, and expected liabilities against the relevant work item before they become actual costs.</p></div></div>
@@ -725,9 +736,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
           <a href="#contact" class="pt-link">Explore cost control <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="pt-right">
-          <video class="pt-video" id="vid-cost-control" autoplay muted loop playsinline controls>
-            <source src="platform-demo.mp4" type="video/mp4">
-          </video>
+          <video class="pt-video" id="vid-cost-control" muted loop playsinline controls preload="none" data-src="platform-demo.mp4" aria-label="COSTiMO cost control workflow demo"></video>
         </div>
       </div>
     </div>
@@ -737,7 +746,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       <div class="pt-panel-inner">
         <div class="pt-left">
           <p class="eyebrow">AI Assistance</p>
-          <h2>AI that speeds the work — not AI that <em>owns the price</em>.</h2>
+          <h3>AI that speeds the work — not AI that <em>owns the price</em>.</h3>
           <p class="pt-body">Find assemblies faster, structure estimates cleaner, and review assumptions earlier. Your team controls the rates, pricing decisions, and approvals.</p>
           <div class="pt-items">
             <div class="pt-item"><div class="pt-item-icon"><i data-lucide="search"></i></div><div><h4>Find the right build-up faster</h4><p>Search across your approved library, past projects, and standard assemblies without starting from a blank screen.</p></div></div>
@@ -747,9 +756,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
           <a href="#contact" class="pt-link">Explore AI Assistance <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="pt-right">
-          <video class="pt-video" id="vid-ai-assistance" autoplay muted loop playsinline controls>
-            <source src="platform-demo.mp4" type="video/mp4">
-          </video>
+          <video class="pt-video" id="vid-ai-assistance" muted loop playsinline controls preload="none" data-src="platform-demo.mp4" aria-label="COSTiMO AI assistance workflow demo"></video>
         </div>
       </div>
     </div>
@@ -765,10 +772,10 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     <header class="cs-hero sr">
       <span class="cs-eyebrow">Consultancy</span>
 
-      <h1 class="cs-hero-headline" id="cs-heading">
+      <h2 class="cs-hero-headline" id="cs-heading">
         Process first.<br />
         <em>Software second.</em>
-      </h1>
+      </h2>
 
       <p class="cs-hero-sub">
         Before any tool fits your business, the process behind it has to work. We build the governance, then configure the platform around it.
@@ -787,10 +794,10 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     </header>
 
     <!-- Services grid -->
-    <div class="cs-grid" role="list">
+    <div class="cs-grid">
 
       <!-- 01 -->
-      <article class="cs-card sr" role="listitem">
+      <article class="cs-card sr">
         <div class="cs-banner">
           <span class="cs-icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -816,7 +823,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       </article>
 
       <!-- 02 -->
-      <article class="cs-card sr" role="listitem">
+      <article class="cs-card sr">
         <div class="cs-banner">
           <span class="cs-icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2c0 1.1.9 2 2 2h2v12a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-2h-5a2 2 0 0 1-2-2z"/></svg>
@@ -842,7 +849,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       </article>
 
       <!-- 03 -->
-      <article class="cs-card sr" role="listitem">
+      <article class="cs-card sr">
         <div class="cs-banner">
           <span class="cs-icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16V11"/><path d="M11 16V8"/><path d="M15 16v-3"/><path d="M19 16V6"/></svg>
@@ -868,7 +875,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       </article>
 
       <!-- 04 -->
-      <article class="cs-card sr" role="listitem">
+      <article class="cs-card sr">
         <div class="cs-banner">
           <span class="cs-icon-tile" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 8 2 2-2 2M11 12h4"/></svg>
@@ -971,12 +978,14 @@ footer{background:var(--navy-deep);padding:72px 0 0}
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="movu8uzc-costimo-logo-full-dark.svg" alt="COSTiMO" style="height:32px">
+        <img src="movu8uzc-costimo-logo-full-dark.svg" alt="COSTiMO" width="96" height="32" loading="lazy" decoding="async" style="width:96px;height:auto">
         <p>Construction cost platform and advisory support for disciplined project cost control.<br>Estimate faster. Budget better. See actual cost against work performed.</p>
         <div class="footer-pills">
           <span class="footer-pill">COSTiMO.ai</span>
@@ -985,28 +994,28 @@ footer{background:var(--navy-deep);padding:72px 0 0}
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h5>Platform</h5>
+          <h3>Platform</h3>
           <a href="#platform" data-platform-tab="estimate">Estimate</a>
           <a href="#platform" data-platform-tab="budget">Budget</a>
           <a href="#platform" data-platform-tab="cost-control">Cost control</a>
         </div>
         <div class="footer-col">
-          <h5>Consultancy</h5>
+          <h3>Consultancy</h3>
           <a href="#consultancy">Contractor vetting</a>
           <a href="#consultancy">Contract governance</a>
           <a href="#consultancy">Cost control frameworks</a>
         </div>
         <div class="footer-col">
-          <h5>Company</h5>
+          <h3>Company</h3>
           <a href="#">About</a>
           <a href="#contact">Problems Solved</a>
           <a href="#" data-modal="General enquiry">Contact</a>
         </div>
         <div class="footer-col">
-          <h5>Legal</h5>
-          <a href="/privacy.html">Privacy policy</a>
-          <a href="/terms.html">Terms of service</a>
-          <a href="/security.html">Security</a>
+          <h3>Legal</h3>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of service</a>
+          <a href="/security">Security</a>
         </div>
       </div>
     </div>
@@ -1065,7 +1074,7 @@ footer{background:var(--navy-deep);padding:72px 0 0}
 
 <!-- REQUEST DEMO DRAWER -->
 <div class="rd-overlay" id="requestDemoOverlay"></div>
-<aside class="rd-drawer" id="requestDemoDrawer" role="dialog" aria-modal="true" aria-labelledby="requestDemoTitle">
+<div class="rd-drawer" id="requestDemoDrawer" role="dialog" aria-modal="true" aria-labelledby="requestDemoTitle">
   <div class="rd-head">
     <div>
       <div class="rd-title" id="requestDemoTitle">Request a demo</div>
@@ -1123,20 +1132,60 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     <button type="submit" class="rd-submit" id="requestDemoSubmit" form="requestDemoForm">Book my demo</button>
     <p class="rd-privacy">No spam. No sales calls unless you ask. Unsubscribe anytime.</p>
   </div>
-</aside>
+</div>
 
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script defer src="/assets/logrocket.js"></script>
+
 <script>
-  lucide.createIcons();
+(function(){
+  var loaded = false;
+  function loadAnalytics(){
+    if(loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-04ZGVDFNZ6');
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-04ZGVDFNZ6';
+    document.head.appendChild(script);
+  }
+  ['pointerdown','keydown','scroll'].forEach(function(eventName){
+    window.addEventListener(eventName, loadAnalytics, { once:true, passive:true });
+  });
+  window.addEventListener('load', function(){
+    setTimeout(loadAnalytics, 9000);
+  }, { once:true });
+})();
+</script>
+
+<script>
+  (function(){
+    function loadLucide(){
+      if(window.lucide){ lucide.createIcons(); return; }
+      var script = document.createElement('script');
+      script.src = '/assets/lucide.min.js';
+      script.async = true;
+      script.onload = function(){ if(window.lucide){ lucide.createIcons(); } };
+      document.head.appendChild(script);
+    }
+    if('requestIdleCallback' in window){
+      requestIdleCallback(loadLucide, { timeout: 1200 });
+    } else {
+      window.addEventListener('load', loadLucide, { once:true });
+    }
+  })();
 </script>
 
 <script>
 (function(){
-  const words = ['h1-est','h1-bud','h1-ctrl'];
+  const words = ['h1-est','h1-bud','h1-ctrl'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if(!words.length) return;
   let idx = 0;
   function cycle(){
-    words.forEach(function(id){ document.getElementById(id).classList.remove('active'); });
-    document.getElementById(words[idx]).classList.add('active');
+    words.forEach(function(el){ el.classList.remove('active'); });
+    words[idx].classList.add('active');
     idx = (idx + 1) % words.length;
   }
   cycle();
@@ -1448,7 +1497,8 @@ footer{background:var(--navy-deep);padding:72px 0 0}
         submitBtn.disabled = false;
         submitBtn.classList.remove('loading');
         submitBtn.textContent = 'Book my demo';
-        alert('Something went wrong. Please email admin@costimo.ai directly.');
+        var supportEmail = ['admin','costimo.ai'].join('@');
+        alert('Something went wrong. Please email ' + supportEmail + ' directly.');
       });
   });
 
@@ -1532,7 +1582,12 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) })
       .then(function(r){ return r.ok ? r.json() : Promise.reject(r); })
       .then(function(){ formBody.style.display='none'; success.classList.add('show'); })
-      .catch(function(){ submitBtn.disabled=false; submitBtn.textContent='Send enquiry'; alert('Something went wrong. Please email admin@costimo.ai directly.'); });
+      .catch(function(){
+        var supportEmail = ['admin','costimo.ai'].join('@');
+        submitBtn.disabled=false;
+        submitBtn.textContent='Send enquiry';
+        alert('Something went wrong. Please email ' + supportEmail + ' directly.');
+      });
   });
 })();
 
@@ -1541,8 +1596,23 @@ footer{background:var(--navy-deep);padding:72px 0 0}
   var tabs = document.querySelectorAll('.pt-tab');
   var panels = document.querySelectorAll('.pt-panel');
 
-  function playPanelVideo(panel){
+  function loadPanelVideo(panel){
+    if(!panel) return null;
     var vid = panel.querySelector('video.pt-video');
+    if(!vid || vid.dataset.loaded === 'true') return vid;
+    var src = vid.dataset.src;
+    if(!src) return vid;
+    var source = document.createElement('source');
+    source.src = src;
+    source.type = 'video/mp4';
+    vid.appendChild(source);
+    vid.dataset.loaded = 'true';
+    vid.load();
+    return vid;
+  }
+
+  function playPanelVideo(panel){
+    var vid = loadPanelVideo(panel);
     if(vid){ vid.play().catch(function(){}); }
   }
 
@@ -1552,8 +1622,9 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     panels.forEach(function(p){ p.classList.add('hidden'); });
     tab.classList.add('active');
     var panel = document.getElementById('panel-'+target);
+    if(!panel) return;
     panel.classList.remove('hidden');
-    lucide.createIcons();
+    if(window.lucide){ lucide.createIcons(); }
     playPanelVideo(panel);
   }
 
@@ -1572,9 +1643,20 @@ footer{background:var(--navy-deep);padding:72px 0 0}
     });
   });
 
-  /* play video in initial active panel */
+  var platformSection = document.getElementById('platform');
   var initPanel = document.getElementById('panel-estimate');
-  if(initPanel){ playPanelVideo(initPanel); }
+  if('IntersectionObserver' in window && platformSection){
+    var videoObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var activePanel = document.querySelector('.pt-panel:not(.hidden)') || initPanel;
+          playPanelVideo(activePanel);
+          videoObserver.disconnect();
+        }
+      });
+    }, { rootMargin:'160px 0px' });
+    videoObserver.observe(platformSection);
+  }
 })();
 
 /* ── Scroll reveal ── */
@@ -1587,14 +1669,25 @@ footer{background:var(--navy-deep);padding:72px 0 0}
   ];
   var all = Array.from(document.querySelectorAll(selectors.join(',')));
 
-  /* group sibling cards for stagger */
-  all.forEach(function(el){
-    if(el.classList.contains('sr')) return; /* already handled */
-    el.classList.add('sr');
-    var siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+  var revealSetup = all.map(function(el){
+    if(el.classList.contains('sr')) return { el: el, delay: 0, hasReveal: true };
+    var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
     var idx = siblings.indexOf(el);
-    if(idx > 0 && idx <= 4) el.classList.add('sr-d'+idx);
+    return { el: el, delay: idx > 0 && idx <= 4 ? idx : 0, hasReveal: false };
   });
+
+  function applyRevealClasses(){
+    revealSetup.forEach(function(item){
+      if(!item.hasReveal) item.el.classList.add('sr');
+      if(item.delay) item.el.classList.add('sr-d' + item.delay);
+    });
+  }
+
+  if('requestIdleCallback' in window){
+    requestIdleCallback(applyRevealClasses, { timeout: 800 });
+  } else {
+    requestAnimationFrame(applyRevealClasses);
+  }
 
   var obs = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
